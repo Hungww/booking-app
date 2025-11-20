@@ -1,50 +1,81 @@
-# Welcome to your Expo app 👋
+# Booking App (Mobile)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application built with Expo for managing bookings. The app allows users to create bookings, view booking lists, and update booking statuses.
 
-## Get started
+## Setup
 
-1. Install dependencies
+### Prerequisites
 
-   ```bash
-   npm install
-   ```
+- Node.js (v18 or higher)
+- npm or yarn
+- Expo CLI (`npm install -g expo-cli`)
+- iOS Simulator (for Mac) or Android Studio (for Android development)
 
-2. Start the app
+### Installation
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+1. Navigate to the project directory:
 ```bash
-npm run reset-project
+cd booking-app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Install dependencies:
+```bash
+npm install
+```
 
-## Learn more
+3. Create a `.env` file in the root directory:
+```env
+EXPO_PUBLIC_API_URL=http://localhost:3000
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+**Note:** For physical devices, use your computer's IP address instead of `localhost`:
+```env
+EXPO_PUBLIC_API_URL=http://192.168.1.100:3000
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+4. Start the development server:
+```bash
+npm start
+```
 
-## Join the community
+5. Run on your preferred platform:
+   - Press `i` for iOS Simulator
+   - Press `a` for Android Emulator
+   - Scan QR code with Expo Go app on your physical device
 
-Join our community of developers creating universal apps.
+## Commands
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `npm start` - Start the Expo development server
+- `npm run android` - Start and open on Android device/emulator
+- `npm run ios` - Start and open on iOS simulator
+- `npm run web` - Start and open in web browser
+- `npm run lint` - Run ESLint to check code quality, prettier is already integrated.
+- `npm run reset-project` - Reset the project to default state
+
+## Architecture
+
+### Container/View Pattern
+
+The app follows a separation of concerns pattern:
+- **Container Components**: Handle logic, state management, and API calls
+- **View Components**: Handle UI rendering and user interactions
+
+### State Management
+
+- **React Query** (`@tanstack/react-query`) is used for:
+  - Server state management
+  - Caching and synchronization
+  - Optimistic updates
+  - Automatic refetching
+
+### API Integration
+
+- All API calls are centralized in the `services/` directory
+- React Query hooks wrap service functions for easy data fetching
+- Environment variables configure the API URL
+
+### Navigation
+
+- **Expo Router** provides file-based routing
+- Stack navigation for main app flow
+- Dynamic routes for booking details (`/booking/[id]`)
